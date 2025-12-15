@@ -1,0 +1,259 @@
+[
+  {
+    "id": "analysis_1_1764950674",
+    "timestamp": "2025-12-05T21:34:34.106333",
+    "filename": "audio.wav",
+    "duration_seconds": 51.599937,
+    "speakers_count": 2,
+    "total_words": 99,
+    "pain_points_count": 3,
+    "action_items_count": 1,
+    "outcome": "neutral",
+    "executive_summary": "The sales call between the Sales Rep and Mr. Sharma of TechSolutions Inc. focused on addressing the client's overwhelmed customer support team and slow response times. The Sales Rep proposed an AI chatbot solution capable of handling 80% of common queries, offering Zendesk integration, 24/7 support, multilingual responses, and an analytics dashboard. The pricing model of $2,500/month for up to 10,000 interactions, including onboarding and training, was discussed, and the client requested a formal proposal.",
+    "roles": {
+      "0": "Sales Rep",
+      "1": "Client"
+    },
+    "transcript": [
+      {
+        "speaker": 0,
+        "text": "Sales rep. Thanks for meeting today, mister Sharma. We're excited to help TechSolutions Inc improve their customer support.",
+        "start": 0.56,
+        "end": 7.46
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 8.639999,
+        "end": 9.139999
+      },
+      {
+        "speaker": 1,
+        "text": "Yes. Our team is overwhelmed.",
+        "start": 9.5199995,
+        "end": 11.059999
+      },
+      {
+        "speaker": 1,
+        "text": "We get 500 plus tickets day.",
+        "start": 11.5199995,
+        "end": 13.62
+      },
+      {
+        "speaker": 1,
+        "text": "Need faster response times.",
+        "start": 14.025,
+        "end": 15.565
+      },
+      {
+        "speaker": 0,
+        "text": "Sales rep. Our AI chatbot can handle 80% of common queries automatically.",
+        "start": 16.505,
+        "end": 21.404999
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 22.585,
+        "end": 23.085
+      },
+      {
+        "speaker": 1,
+        "text": "That sounds good. Can it integrate with Zendesk?",
+        "start": 23.465,
+        "end": 25.965
+      },
+      {
+        "speaker": 0,
+        "text": "Sales rep. Yes. Full integration also offers twenty four seven support, multilingual responses, and analytics dashboard.",
+        "start": 27.24,
+        "end": 35.5
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 36.84,
+        "end": 37.34
+      },
+      {
+        "speaker": 1,
+        "text": "Great. What's the pricing model?",
+        "start": 37.72,
+        "end": 39.58
+      },
+      {
+        "speaker": 0,
+        "text": "Sales rep. $2,500",
+        "start": 40.645,
+        "end": 43.125
+      },
+      {
+        "speaker": 0,
+        "text": "month for up to 10,000 interactions.",
+        "start": 43.125,
+        "end": 45.145
+      },
+      {
+        "speaker": 0,
+        "text": "Includes onboarding and training.",
+        "start": 45.524998,
+        "end": 47.305
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 48.324997,
+        "end": 48.824997
+      },
+      {
+        "speaker": 1,
+        "text": "Okay. We'd like a proposal with these details.",
+        "start": 49.204998,
+        "end": 51.599937
+      }
+    ],
+    "pain_points": [
+      "Overwhelmed customer support team",
+      "Receiving 500+ tickets per day",
+      "Need faster response times"
+    ],
+    "action_items": [
+      {
+        "item": "Prepare and send a formal proposal including the discussed AI chatbot features and pricing details.",
+        "owner": "Sales Rep",
+        "deadline": "TBD"
+      }
+    ],
+    "suggested_proposal_markdown": "## Proposal: AI Chatbot Solution for TechSolutions Inc.\n\n### 1. Understanding Your Needs\nTechSolutions Inc. is currently facing significant challenges with an overwhelmed customer support team, handling over 500 tickets per day, and a critical need for faster response times to improve customer satisfaction and operational efficiency.\n\n### 2. Proposed Solution: Advanced AI Chatbot\nOur AI chatbot is designed to alleviate these pain points by:\n*   **Automated Query Resolution:** Handling up to 80% of common customer queries automatically.\n*   **Seamless Integration:** Full integration capabilities with existing platforms, including Zendesk.\n*   **24/7 Support:** Providing continuous customer assistance around the clock.\n*   **Multilingual Capabilities:** Delivering responses in multiple languages to cater to a diverse customer base.\n*   **Performance Monitoring:** An analytics dashboard to track performance and gain insights into customer interactions.\n\n### 3. Pricing Model\nOur proposed pricing for the AI Chatbot solution is:\n*   **Monthly Fee:** $2,500 USD\n*   **Interaction Limit:** Up to 10,000 interactions per month\n*   **Included Services:** Onboarding and comprehensive training for your team.\n\nThis solution is designed to provide significant relief to your support team, improve response times, and enhance your overall customer experience.",
+    "tts_summary": "TechSolutions needs help with their overwhelmed support team and slow response times. Our AI chatbot can solve this, and they've requested a proposal with the discussed details and pricing."
+  },
+  {
+    "id": "analysis_2_1764950816",
+    "timestamp": "2025-12-05T21:36:56.832427",
+    "filename": "audio.wav",
+    "duration_seconds": 51.599937,
+    "speakers_count": 2,
+    "total_words": 99,
+    "pain_points_count": 4,
+    "action_items_count": 1,
+    "outcome": "neutral",
+    "executive_summary": "During the call, TechSolutions Inc. expressed being overwhelmed by 500+ daily support tickets and a critical need for faster response times. The Sales Rep introduced an AI chatbot solution capable of handling 80% of common queries and integrating fully with Zendesk. The client requested a detailed proposal reflecting the discussed features and the pricing model of $2,500 per month for up to 10,000 interactions.",
+    "roles": {
+      "0": "Sales Rep",
+      "1": "Client"
+    },
+    "transcript": [
+      {
+        "speaker": 0,
+        "text": "Sales rep. Thanks for meeting today, mister Sharma. We're excited to help TechSolutions Inc improve their customer support.",
+        "start": 0.56,
+        "end": 7.46
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 8.639999,
+        "end": 9.139999
+      },
+      {
+        "speaker": 1,
+        "text": "Yes. Our team is overwhelmed.",
+        "start": 9.5199995,
+        "end": 11.059999
+      },
+      {
+        "speaker": 1,
+        "text": "We get 500 plus tickets day.",
+        "start": 11.5199995,
+        "end": 13.62
+      },
+      {
+        "speaker": 1,
+        "text": "Need faster response times.",
+        "start": 14.025,
+        "end": 15.565
+      },
+      {
+        "speaker": 0,
+        "text": "Sales rep. Our AI chatbot can handle 80% of common queries automatically.",
+        "start": 16.505,
+        "end": 21.404999
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 22.585,
+        "end": 23.085
+      },
+      {
+        "speaker": 1,
+        "text": "That sounds good. Can it integrate with Zendesk?",
+        "start": 23.465,
+        "end": 25.965
+      },
+      {
+        "speaker": 0,
+        "text": "Sales rep. Yes. Full integration also offers twenty four seven support, multilingual responses, and analytics dashboard.",
+        "start": 27.24,
+        "end": 35.5
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 36.84,
+        "end": 37.34
+      },
+      {
+        "speaker": 1,
+        "text": "Great. What's the pricing model?",
+        "start": 37.72,
+        "end": 39.58
+      },
+      {
+        "speaker": 0,
+        "text": "Sales rep. $2,500",
+        "start": 40.645,
+        "end": 43.125
+      },
+      {
+        "speaker": 0,
+        "text": "month for up to 10,000 interactions.",
+        "start": 43.125,
+        "end": 45.145
+      },
+      {
+        "speaker": 0,
+        "text": "Includes onboarding and training.",
+        "start": 45.524998,
+        "end": 47.305
+      },
+      {
+        "speaker": 1,
+        "text": "Client.",
+        "start": 48.324997,
+        "end": 48.824997
+      },
+      {
+        "speaker": 1,
+        "text": "Okay. We'd like a proposal with these details.",
+        "start": 49.204998,
+        "end": 51.599937
+      }
+    ],
+    "pain_points": [
+      "Customer support team is overwhelmed.",
+      "High volume of daily tickets (500+).",
+      "Need for faster response times.",
+      "Requirement for integration with Zendesk."
+    ],
+    "action_items": [
+      {
+        "item": "Prepare and send a detailed proposal to TechSolutions Inc. outlining the AI chatbot solution, features (Zendesk integration, 24/7 support, multilingual, analytics), pricing ($2,500/month for up to 10,000 interactions), onboarding, and training.",
+        "owner": "Sales Rep",
+        "deadline": "To be determined (ASAP)"
+      }
+    ],
+    "suggested_proposal_markdown": "# Proposal for TechSolutions Inc. - AI Chatbot Solution\n\n## Introduction\nTechSolutions Inc. is facing significant challenges with an overwhelmed customer support team managing over 500 tickets daily, leading to a pressing need for faster response times and increased efficiency.\n\n## Our Solution: Advanced AI Chatbot\nOur AI Chatbot is designed to revolutionize your customer support by:\n*   **Automated Query Handling:** Capable of automatically resolving up to 80% of common customer queries, significantly reducing your team's workload.\n*   **Seamless Zendesk Integration:** Full, bi-directional integration with your existing Zendesk platform to ensure a cohesive support ecosystem.\n*   **24/7 Availability:** Provides round-the-clock support, enhancing customer satisfaction.\n*   **Multilingual Capabilities:** Supports responses in multiple languages to cater to a diverse customer base.\n*   **Performance Analytics:** Includes a comprehensive analytics dashboard to monitor chatbot performance, identify trends, and continuously optimize service delivery.\n\n## Benefits for TechSolutions Inc.\n*   **Reduced Support Load:** Frees up your human agents to focus on complex issues.\n*   **Improved Response Times:** Addresses customer inquiries instantly, leading to higher customer satisfaction.\n*   **Operational Efficiency:** Streamlines support operations and ensures consistent service quality.\n\n## Pricing Model\nOur AI Chatbot solution is offered at:\n*   **Monthly Fee:** $2,500 per month\n*   **Interaction Limit:** Up to 10,000 customer interactions per month\n*   **Inclusions:** Comprehensive onboarding support and training for your team are included to ensure a smooth transition and effective utilization of the platform.\n\n## Next Steps\nWe are eager to partner with TechSolutions Inc. to enhance your customer support capabilities. Please review this proposal, and we are available to discuss any questions or further customizations you may require.",
+    "tts_summary": "TechSolutions Inc. is looking for an AI chatbot to manage their 500+ daily tickets and improve response times. They've requested a proposal for our solution, which integrates with Zendesk and is priced at $2,500/month for up to 10,000 interactions."
+  }
+]

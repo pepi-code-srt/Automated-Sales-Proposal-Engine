@@ -1,0 +1,15 @@
+[Sales Rep]: Thanks for meeting today, Mr. Sharma. We're excited to help TechSolutions Inc. improve their customer support.
+
+[Client]: Yes, our team is overwhelmed. We get 500+ tickets/day. Need faster response times.
+
+[Sales Rep]: Our AI chatbot can handle 80% of common queries automatically.
+
+[Client]: That sounds good. Can it integrate with Zendesk?
+
+[Sales Rep]: Yes, full integration. Also offers 24/7 support, multilingual responses, and analytics dashboard.
+
+[Client]: Great. What's the pricing model?
+
+[Sales Rep]: $2,500/month for up to 10,000 interactions. Includes onboarding and training.
+
+[Client]: Okay, we’d like a proposal with these details.

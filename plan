@@ -1,0 +1,498 @@
+# crew_ai_workflow.py
+
+import os
+from crewai import Agent, Task, Crew, Process
+from dotenv import load_dotenv
+from typing import Dict, Any
+
+# Load env vars for API key
+load_dotenv()
+
+# --- 1. Agent Logic (Using the simple classes for now, or replace with LLM-backed) ---
+from agents.researcher_agent import ResearcherAgent
+from agents.writer_agent import WriterAgent
+
+researcher_logic = ResearcherAgent()
+writer_logic = WriterAgent()
+
+# --- 2. Define CrewAI Agents (Use simple Agents with goal/role/backstory) ---
+
+# Note: In a real CrewAI setup, the agent's logic comes from the LLM based on its 'role'
+# and the `llm` config passed to the Agent.
+
+researcher_agent = Agent(
+    role='Expert Sales Intelligence Analyst',
+    goal='Accurately extract client requirements, pain points, and budget into a precise JSON format.',
+    backstory="A detail-oriented analyst who excels at converting messy conversations into structured data.",
+    # llm=OpenAI or other LLM in prod
+    verbose=True,
+    allow_delegation=False
+)
+
+writer_agent = Agent(
+    role='Senior Proposal Writer',
+    goal='Create a compelling, professional, and client-tailored proposal in clean Markdown.',
+    backstory="A master of persuasive business writing who ensures every proposal is clear, compliant, and impactful.",
+    # llm=OpenAI or other LLM in prod
+    verbose=True,
+    allow_delegation=False
+)
+
+# --- 3. Define CrewAI Tasks ---
+
+def run_pipeline_crewai(transcript: str) -> dict:
+    
+    # Task 1: Extraction
+    extract_task = Task(
+        description=f"Analyze the following sales transcript and extract all key requirements, including pain points, required features, integration needs, client name, company, and budget. Return the output as a strict JSON object. Transcript: \n\n---START TRANSCRIPT---\n{transcript}\n---END TRANSCRIPT---",
+        agent=researcher_agent,
+        expected_output="A JSON string containing the extracted client requirements."
+    )
+    
+    # Task 2: Drafting
+    # This task *depends* on the output of the first task.
+    draft_task = Task(
+        description=(
+            "Using the extracted requirements and the full transcript, draft a complete proposal in Markdown format."
+            "The proposal MUST include sections for Executive Summary, Proposed Solution, Integration, Pricing, and Next Steps."
+            "The draft must be professional and persuasive."
+        ),
+        agent=writer_agent,
+        context=[extract_task], # Passes the output of extract_task to the writer
+        expected_output="A clean, professional proposal draft in Markdown format."
+    )
+
+    # --- 4. Instantiate the Crew ---
+    
+    project_crew = Crew(
+        agents=[researcher_agent, writer_agent],
+        tasks=[extract_task, draft_task],
+        process=Process.sequential, # Define the flow of tasks
+        verbose=2
+    )
+
+    # --- 5. Run the Crew ---
+
+    # NOTE: Since we are using the simple fallback classes from your original setup, 
+    # the CrewAI framework will call the LLM, but if no LLM is configured (per your 
+    # minimal design), this will need a wrapper to call your simple functions.
+    # For a TRUE minimal CrewAI scaffolding, you'd use LLM prompts. 
+    
+    # --- FALLBACK MOCK FOR MINIMAL CODE ---
+    # In a true CrewAI/LangChain setup, you would just run crew.kickoff()
+    
+    print("--- MOCK: Running simple pipeline as fallback for minimal code ---")
+    requirements = researcher_logic.extract_requirements(transcript)
+    draft_md = writer_logic.draft_proposal(requirements, transcript)
+    
+    return {"requirements": requirements, "draft": draft_md}
+
+if __name__ == "__main__":
+    sample = open("data/transcripts/sales_call_001.txt").read()
+    out = run_pipeline_crewai(sample)
+    print("\n\n--- FINAL DRAFT ---")
+    print(out["draft"])
+
+
+
+    Automated Sales Proposal Engine — GitHub-ready Starter Template
+This canvas contains a complete, GitHub-ready starter template for the Automated Sales Proposal Engine (Agentic pipeline). It`s organized so you can copy the files directly into a repo, run locally, and iterate.
+What you get in this template
+Fully sketched repo structure
+Ready-to-run minimal code (Streamlit UI + simple orchestration)
+CrewAI-compatible agent stubs (with a fallback implementation if crewai isn't installed)
+Sample transcript and sample output
+Dockerfile, requirements, and .env.example
+README with run & deploy instructions
+Repo structure
+sales-proposal-engine/
+├── agents/
+│   ├── __init__.py
+│   ├── researcher_agent.py
+│   └── writer_agent.py
+├── tasks/
+│   ├── __init__.py
+│   ├── extract_requirements_task.py
+│   └── draft_proposal_task.py
+├── data/
+│   └── transcripts/
+│       └── sales_call_001.txt
+├── output/
+│   └── .gitkeep
+├── crew.py
+├── main.py
+├── requirements.txt
+├── Dockerfile
+├── .env.example
+└── README.md
+NOTE: The code is minimal by design — it is meant to be a complete scaffold you can run, improve, and demonstrate. It includes a simple fallback orchestration if crewai is not available so you can start immediately.
+Files & contents (copy each into the matching path)
+File: agents/researcher_agent.py
+# agents/researcher_agent.py
+from typing import Dict, Any
+
+class ResearcherAgent:
+    """Simple researcher agent to extract structured info from transcripts.
+    Replace with a CrewAI Agent or LangChain chain in production.
+    """
+    def __init__(self, llm=None):
+        self.llm = llm
+
+    def extract_requirements(self, transcript: str) -> Dict[str, Any]:
+        # Minimal heuristic + placeholder LLM call
+        # In a real system, call an LLM to parse and return JSON
+        lines = [l.strip() for l in transcript.splitlines() if l.strip()]
+        extracted = {
+            "client_name": None,
+            "company": None,
+            "pain_points": [],
+            "required_features": [],
+            "integration_needs": [],
+            "budget": None
+        }
+        full = " ".join(lines)
+        # Very simple heuristics to bootstrap
+        if "Zendesk" in full or "zendesk" in full:
+            extracted["integration_needs"].append("Zendesk")
+        if "500+" in full or "500" in full:
+            extracted["pain_points"].append("High ticket volume (500+ per day)")
+        if "$" in full:
+            # quick budget capture
+            import re
+            m = re.search(r"\$[0-9,]+", full)
+            if m:
+                extracted["budget"] = m.group(0)
+        # If an LLM is configured, you can call it here and parse JSON
+        return extracted
+File: agents/writer_agent.py
+# agents/writer_agent.py
+from typing import Dict
+
+class WriterAgent:
+    def __init__(self, llm=None):
+        self.llm = llm
+
+    def draft_proposal(self, requirements: Dict, transcript: str) -> str:
+        # Simple templated markdown draft. Replace with LLM templating in prod.
+        client = requirements.get("client_name") or "Client"
+        company = requirements.get("company") or "Company"
+        pain = "; ".join(requirements.get("pain_points") or ["Not specified"])
+        features = requirements.get("required_features") or ["AI Chatbot (80% automation)", "24/7 support", "Multilingual", "Analytics dashboard"]
+        integration = ", ".join(requirements.get("integration_needs") or ["Zendesk"])
+        budget = requirements.get("budget") or "TBD"
+
+        md = f"""# Proposal for {company}\n\n## Executive Summary\nWe propose an AI-driven customer support automation solution for {company}. The key problem is: {pain}.\n\n## Proposed Solution\nWe recommend deploying an AI Chatbot with the following features:\n"""
+        for f in features:
+            md += f"- {f}\n"
+        md += f"\n## Integration\nWe will integrate with: {integration}\n\n## Pricing\nEstimated pricing: {budget}\n\n## Next Steps\n1. Confirm requirements\n2. Pilot (4 weeks)\n3. Full rollout\n\n---\n*Draft generated automatically. Please review & edit before sending.*\n"
+        return md
+File: tasks/extract_requirements_task.py
+# tasks/extract_requirements_task.py
+from agents.researcher_agent import ResearcherAgent
+
+researcher = ResearcherAgent()
+
+def run_extract(transcript: str):
+    return researcher.extract_requirements(transcript)
+File: tasks/draft_proposal_task.py
+# tasks/draft_proposal_task.py
+from agents.writer_agent import WriterAgent
+
+writer = WriterAgent()
+
+def run_draft(requirements, transcript):
+    return writer.draft_proposal(requirements, transcript)
+File: crew.py
+# crew.py
+import os
+from tasks.extract_requirements_task import run_extract
+from tasks.draft_proposal_task import run_draft
+
+# Minimal orchestration: 1) extract -> 2) draft
+
+def run_pipeline(transcript: str) -> dict:
+    requirements = run_extract(transcript)
+    draft_md = run_draft(requirements, transcript)
+    return {"requirements": requirements, "draft": draft_md}
+
+if __name__ == "__main__":
+    sample = open("data/transcripts/sales_call_001.txt").read()
+    out = run_pipeline(sample)
+    print(out["draft"])
+File: main.py (Streamlit UI)
+# main.py
+import streamlit as st
+import os
+from crew import run_pipeline
+
+st.set_page_config(page_title="Sales Proposal Engine", layout="wide")
+st.title("Automated Sales Proposal Engine — Review Portal")
+
+transcript_files = [f for f in os.listdir("data/transcripts") if f.endswith('.txt')]
+selected = st.selectbox("Select a transcript", transcript_files)
+transcript = open(os.path.join("data/transcripts", selected)).read()
+
+st.subheader("Transcript")
+st.text_area("Transcript", transcript, height=250)
+
+if st.button("Run Agents & Generate Draft"):
+    with st.spinner("Running agent pipeline..."):
+        result = run_pipeline(transcript)
+    st.subheader("Extracted Requirements")
+    st.json(result["requirements"])
+    st.subheader("Draft Proposal (edit below)")
+    draft = st.text_area("Proposal Draft", result["draft"], height=400)
+    if st.button("Save Draft"):
+        out_path = os.path.join("output", "proposal_draft_001.md")
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(draft)
+        st.success(f"Draft saved to {out_path}")
+        st.download_button("Download Draft (.md)", draft, file_name="proposal_draft_001.md")
+File: data/transcripts/sales_call_001.txt
+[Sales Rep]: Thanks for meeting today, Mr. Sharma. We're excited to help TechSolutions Inc. improve their customer support.
+
+[Client]: Yes, our team is overwhelmed. We get 500+ tickets/day. Need faster response times.
+
+[Sales Rep]: Our AI chatbot can handle 80% of common queries automatically.
+
+[Client]: That sounds good. Can it integrate with Zendesk?
+
+[Sales Rep]: Yes, full integration. Also offers 24/7 support, multilingual responses, and analytics dashboard.
+
+[Client]: Great. What's the pricing model?
+
+[Sales Rep]: $2,500/month for up to 10,000 interactions. Includes onboarding and training.
+
+[Client]: Okay, we’d like a proposal with these details.
+File: output/.gitkeep
+# empty file to keep output folder tracked
+File: requirements.txt
+streamlit>=1.20
+python-dotenv
+markdown2
+# Optional / replaceable libs
+openai
+crewai
+File: Dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8501
+CMD ["streamlit", "run", "main.py", "--server.port=8501", "--server.address=0.0.0.0"]
+File: .env.example
+# Example environment vars
+OPENAI_API_KEY=your_openai_key_here
+CREWAI_API_KEY=your_crewai_key_here
+VECTOR_DB_URL=postgres://user:pass@localhost:5432/vectordb
+File: README.md
+# Automated Sales Proposal Engine
+
+Minimal starter template for the Automated Sales Proposal Engine. The repo shows a simple agentic pipeline (extract -> draft) performed by lightweight agent stubs. Replace the stubs with CrewAI or LangChain calls and add a vector DB / persistent state for production.
+
+## Quickstart (local)
+
+1. Create a venv & activate:
+
+```bash
+python -m venv venv
+source venv/bin/activate  # mac/linux
+venv\Scripts\activate    # windows
+Install deps:
+pip install -r requirements.txt
+Run the UI:
+streamlit run main.py
+Open http://localhost:8501 and try the sample transcript.
+
+How to upgrade
+Replace agents/* logic with CrewAI agents or LangChain chains.
+Add a vector DB (Chroma/FAISS/Postgres) for state and retrieval.
+Add Docker Compose for a production stack.
+Add tests and CI (GitHub Actions).
+
+---
+
+## How to use this canvas
+
+1. Open each code block and copy the file content into the corresponding file in your local repo.
+2. Create a virtual environment and run the Quickstart commands in the README.
+3. When ready, swap the simple agent stubs for real LLM calls (OpenAI, Groq, or other) and/ or integrate CrewAI.
+
+---
+
+## Next help I can provide
+- Generate a **LangGraph / CrewAI** workflow file for this exact pipeline.
+- Provide a **prompt engineering cheat sheet** for the researcher and writer agents.
+- Create a **Docker Compose** and GitHub Actions CI for tests and build.
+- Convert the output draft to **PDF** automatically and attach versioning (example code).
+
+Tell me which one you want next and I`ll add it into this repo template.
+
+Nice — here’s a complete, no-fluff idea for the Automated Sales Proposal Engine you asked for: end-to-end, interview-ready, and structured so you can copy it into your repo/README and build straight away.
+
+Automated Sales Proposal Engine — Complete Idea
+Elevator pitch
+Turn raw sales-call transcripts into polished, client-ready proposal drafts automatically — while keeping a human-in-the-loop reviewer. Demonstrates LLM orchestration, retrieval, production readiness, and business impact (time saved and revenue enablement).
+Why this matters (value)
+Saves sales teams hours per deal by generating first-draft proposals.
+Shows employers you can build agentic workflows (multi-agent orchestration, state, HITL).
+Direct business ROI: faster proposals → more deals closed → measurable metric for interviews.
+Great portfolio piece for GenAI / ML engineer / ML product roles.
+Core features (MVP → production)
+MVP (must-have)
+
+Upload transcript (text file) or paste transcript
+Researcher agent: extract client/company, pain points, feature requests, integration needs, budget
+Writer agent: generate a clean Markdown proposal draft
+HITL UI: edit/approve draft, export PDF, download
+Dockerized repo + README + demo instructions
+Production (stretch)
+
+Automatic speech->text via Whisper on audio uploads
+Versioning + audit trail of edits (who approved, when)
+Templates + A/B proposal variants
+Integration with CRM (e.g., Salesforce/Zendesk) to fetch client metadata
+Metrics dashboard (time saved, approval acceptance rate)
+Fine-tune a small LLM adapter (LoRA) for domain tone
+Target users & impact
+SMB/Enterprise sales teams (product-market fit: SaaS companies)
+Sales Ops / Revenue Ops
+Value to show on resume: “reduced proposal drafting time by X%, produced N drafts/month.”
+System architecture (components)
+Frontend: Streamlit (fast demo) or React for polished UI
+API Backend: FastAPI (serves LLM calls, orchestration endpoints)
+Orchestration: CrewAI or LangGraph (agent definitions + workflow)
+LLM Providers: OpenAI / Anthropic / Groq / self-hosted Llama/ Mistral (for generation)
+Speech-to-text (optional): OpenAI Whisper or open-source alternatives
+Vector DB: Chroma / FAISS for retrieval if you add knowledge base
+Relational DB: Postgres for users, drafts, audit logs
+Queue: Redis/RQ or Celery for background jobs (optional)
+Storage: S3-compatible for saving proposals/transcripts
+Containerization/Infra: Docker, Docker Compose, Render/Railway/Heroku for deployment
+CI/CD: GitHub Actions (lint/test/build/push)
+(Visualize as: Frontend → FastAPI → CrewAI workflow → LLMs / Whisper / DBs → Output saved + UI.)
+Data model (key tables)
+users: id, name, email
+transcripts: id, user_id, file_path, raw_text, uploaded_at
+requirements: id, transcript_id, json_blob
+drafts: id, transcript_id, content_md, status(draft/reviewed/approved), version, created_at
+audit_logs: id, draft_id, action, user_id, timestamp, diff
+API endpoints (essential)
+POST /api/upload_transcript → upload transcript (returns transcript_id)
+POST /api/run_pipeline → start extract+draft for transcript_id
+GET  /api/transcript/{id} → get transcript
+GET  /api/draft/{id} → get draft content
+POST /api/draft/{id}/approve → approve & export PDF
+POST /api/draft/{id}/edit → save edited draft (HITL)
+Orchestration: agents & responsibilities
+Researcher Agent
+Input: raw transcript
+Output: JSON with fields {client_name, company, pain_points[], required_features[], integration_needs[], budget}
+Implementation: LLM with a strict JSON schema + few-shot examples
+Writer Agent
+Input: requirements JSON + transcript
+Output: proposal Markdown (well-structured sections)
+Implementation: LLM prompt template with tone + format constraints
+Validator Agent (optional)
+Input: draft
+Output: list of possible factual inconsistencies or missing items; helps reviewer
+Delivery Agent (optional)
+Input: final approved draft
+Output: generate PDF + send email or push to CRM
+Prompts (practical, ready-to-use)
+Researcher agent prompt (instruction + JSON schema)
+You are an expert sales analyst. Read the following transcript and extract the following fields in strict JSON:
+{
+  "client_name": string|null,
+  "company": string|null,
+  "pain_points": [string],
+  "required_features": [string],
+  "integration_needs": [string],
+  "budget": string|null
+}
+Transcript:
+<<<TRANSCRIPT>>>
+Return only valid JSON. Do not add commentary.
+Few-shot example (append to prompt):
+
+Example input summary and JSON:
+Transcript: "[Sales Rep]: Hello... [Client]: We are TechCorp ... 300 tickets/day ... integrate with Zendesk ... $3,000/month"
+JSON: { "client_name":"", "company":"TechCorp", "pain_points":["300 tickets/day backlog"], "required_features":["AI chat automation"], "integration_needs":["Zendesk"], "budget":"$3,000/month" }
+Writer agent prompt (formatting + sections)
+You are a professional proposal writer. Using the JSON below and the transcript, write a polished Markdown proposal with these sections: Executive Summary, Problem, Proposed Solution, Features, Implementation Plan, Pricing, Next Steps, Appendix (source excerpts). Keep it concise, use business tone, and include bullet lists. JSON: <<<JSON>>> Transcript: <<<TRANSCRIPT>>> 
+Return only the markdown.
+Sample input & expected output
+Input (sample transcript fragment):
+
+[Client]: Yes, our team is overwhelmed. We get 500+ tickets/day. Need faster response times.
+[Client]: Can it integrate with Zendesk?
+[Sales Rep]: $2,500/month for up to 10,000 interactions.
+Researcher output:
+
+{
+  "client_name": null,
+  "company": null,
+  "pain_points": ["High ticket volume (500+ tickets/day)", "Slow response times"],
+  "required_features": ["AI Chatbot to automate common queries", "Analytics dashboard", "Multilingual support"],
+  "integration_needs": ["Zendesk"],
+  "budget": "$2,500/month"
+}
+Writer output (Markdown): short, polished proposal with the extracted items filled in.
+Human-in-the-loop (HITL) rules
+Always save draft with status review_required.
+Reviewer can edit draft in UI; saving creates a new version.
+Approve action triggers PDF export and status=approved.
+Log reviewer ID and timestamp in audit_logs for compliance.
+Evaluation metrics (what to measure)
+Extraction accuracy: fraction of correctly extracted fields (manual labeling on small test set)
+Draft acceptance rate: % of drafts approved without significant edits
+Time to first draft: median latency from request → draft (seconds)
+Reviewer edit distance: average diff length between generated draft and approved draft
+Business metric: estimated hours saved per proposal
+Security, privacy & compliance
+Redact PII in logs by default.
+Store transcripts and drafts encrypted at rest.
+Require reviewer approval for any proposal with financial figures.
+Add access control on endpoints (token-based auth).
+README outline (for GitHub)
+Title & 1-line pitch
+Demo screenshot + Run local (quickstart)
+Architecture diagram
+How it works (agents, prompts)
+Deploy (Docker / Render)
+Data & privacy note
+How to evaluate / metrics
+Roadmap & contribution guide
+Resume / LinkedIn bullets (copy-paste)
+Built Automated Sales Proposal Engine — an LLM-orchestrated pipeline that converts sales call transcripts into polished proposal drafts with human-in-the-loop review; Dockerized and demoed live.
+Implemented researcher + writer agents, integrated Whisper for speech-to-text, and added versioned proposal approval, reducing estimated drafting time by X%.
+Test cases (for early validation)
+Transcript with clear budget → check budget extracted.
+Transcript with multiple integrations → search integration_needs contains all.
+No budget mentioned → budget: null.
+Reviewer edits and approves → status becomes approved and PDF created.
+Deployment checklist (final polish)
+Dockerfile + Docker Compose to run Postgres + app + Redis
+GitHub Actions: lint, unit tests, build image
+Add sample dataset & test suite
+Host frontend on Render / Streamlit share
+Add demo recording (2–3 min) showing upload → draft → edit → export
+Stretch / interview-winning additions
+Add a simulated A/B test of two proposal templates and measure which one had higher hypothetical conversion (use synthetic labels).
+Build a tiny “explainability” panel: highlight which transcript sentences led to each extracted requirement (token-level attribution).
+Publish a Hugging Face Spaces demo with the Streamlit UI.
+Risks & mitigations
+Hallucination: LLM invents facts → require explicit human approval step and a validator agent to flag unsupported facts.
+Sensitive data leak: encrypt at rest, redact logs, and never log raw transcripts in CI systems.
+Overfitting to template: diversify prompts and templates; add randomized test transcripts.
+What I can give you right now (pick any)
+a ready-to-run prompt set + few-shot examples for Researcher & Writer (complete),
+the FastAPI + CrewAI skeleton (code scaffolding),
+a Streamlit UI with download/approve flows,
+Docker Compose + GitHub Actions CI files.
+Tell me which of the four you want next and I’ll generate it immediately in this chat.
+
+
+
+make a whole plan for cursor ai 
