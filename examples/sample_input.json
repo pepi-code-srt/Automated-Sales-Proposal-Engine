@@ -1,0 +1,11 @@
+{
+    "client_name": "Acme Corp",
+    "services": [
+        "Consulting",
+        "Implementation"
+    ],
+    "pricing": {
+        "total": 50000,
+        "currency": "USD"
+    }
+}

@@ -1,10 +1,4 @@
-streamlit>=1.20
-python-dotenv
-markdown2
-# Optional / replaceable libs
-openai
-deepgram-sdk
-google-generativeai
-fastapi
-uvicorn
-python-multipart
+reportlab
+jinja2
+pandas
+pytest
