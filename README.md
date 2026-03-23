@@ -1,7 +1,7 @@
 # Automated Sales Proposal Engine
 
 Generates custom, accurate sales proposals in seconds using Python.
-
+ 
 ## Features
 - 95% Time Reduction (Verified: see `benchmarks/`)
 - 100% Data Accuracy (Verified: see `benchmarks/`)
