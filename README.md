@@ -18,7 +18,14 @@
 ## 📸 Interface
 
 ### Video Demo
-<video src="https://github.com/pepi-code-srt/Automated-Sales-Proposal-Engine/raw/main/assets/output.mp4" controls muted autoplay loop playsinline width="100%"></video>
+
+<!-- 
+  To get a perfectly autoplaying video:
+  1. Edit this README on GitHub.com
+  2. Drag and drop your output.mp4 file into the editor to get the user-attachments URL
+  3. Paste that URL into the src attribute of the video tag below:
+-->
+<video src="PASTE_YOUR_GITHUB_ATTACHMENT_URL_HERE" controls muted autoplay loop playsinline width="100%"></video>
 
 ### Landing Page
 ![Salesai Landing Page](assets/landing_page.png)
