@@ -1,4 +1,22 @@
+# Core API Framework
+fastapi>=0.141.0
+uvicorn>=0.34.0
+python-dotenv>=1.1.0
+python-multipart>=0.0.20
+
+# AI / ML Services
+deepgram-sdk>=4.0.0
+google-generativeai>=0.8.0
+httpx>=0.28.0
+
+# Data & Reporting
+pydantic>=2.0.0
 reportlab
 jinja2
 pandas
+
+# Streamlit UI (root main.py)
+streamlit>=1.45.0
+
+# Testing
 pytest

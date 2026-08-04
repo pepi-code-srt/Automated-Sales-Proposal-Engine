@@ -1,12 +1,12 @@
 import os
 import httpx
-from deepgram import DeepgramClient, PrerecordedOptions, FileSource
+from deepgram import DeepgramClient
 
 def get_deepgram_client():
     api_key = os.getenv("DEEPGRAM_API_KEY")
     if not api_key:
         raise ValueError("DEEPGRAM_API_KEY not found in environment variables")
-    return DeepgramClient(api_key)
+    return DeepgramClient(api_key=api_key)
 
 def transcribe_audio(audio_data):
     """
@@ -21,11 +21,8 @@ def transcribe_audio(audio_data):
     try:
         deepgram = get_deepgram_client()
         
-        payload: FileSource = {
-            "buffer": audio_data,
-        }
-        
-        options = PrerecordedOptions(
+        response = deepgram.listen.v1.media.transcribe_file(
+            request=audio_data,
             model="nova-2",
             smart_format=True,
             diarize=True,
@@ -33,8 +30,13 @@ def transcribe_audio(audio_data):
             punctuate=True,
         )
         
-        response = deepgram.listen.prerecorded.v("1").transcribe_file(payload, options)
-        return response.to_dict()
+        # Convert to dict for downstream compatibility
+        if hasattr(response, 'to_dict'):
+            return response.to_dict()
+        elif hasattr(response, 'model_dump'):
+            return response.model_dump()
+        else:
+            return response
 
     except Exception as e:
         print(f"Deepgram Transcription Error: {e}")
@@ -52,21 +54,9 @@ def text_to_speech(text, output_file="output_audio.mp3"):
         str: Path to the saved audio file.
     """
     try:
-        api_key = os.getenv("DEEPGRAM_API_KEY") # using raw http for simply saving file, or SDK if supported clearly
-        # Deepgram Python SDK v3+ supports speak. 
-        # But simpler to use standard request if SDK is complex for file saving. 
-        # Let's use SDK if possible, otherwise requests.
-        # Checking SDK docs pattern, it usually returns bytes.
+        api_key = os.getenv("DEEPGRAM_API_KEY")
         
-        deepgram = get_deepgram_client()
-        options = {"text": text}
-        
-        # Note: adjust model/voice as needed.
-        speak_options = {
-            "text": text,
-        }
-        
-        # Using raw HTTP for TTS might be safer/predictable for file saving unless SDK has a helper
+        # Using raw HTTP for TTS for reliable file saving
         url = "https://api.deepgram.com/v1/speak?model=aura-asteria-en"
         
         headers = {
@@ -78,7 +68,7 @@ def text_to_speech(text, output_file="output_audio.mp3"):
         
         with httpx.Client() as client:
             response = client.post(url, headers=headers, json=payload)
-            response.raise_for_status() # Ensure we got a 200 OK
+            response.raise_for_status()
             
             with open(output_file, "wb") as f:
                 f.write(response.content)

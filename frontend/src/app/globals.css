@@ -2,25 +2,151 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111111;
+  --font-caveat: 'Caveat', cursive;
+  --font-patrick-hand: 'Patrick Hand', cursive;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-patrick-hand);
+  --font-heading: var(--font-caveat);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-patrick-hand);
+  /* Extremely faint paper grain texture */
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.02) 50px),
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.02) 50px);
+  background-size: 50px 50px;
+}
+
+/* Base Sketch Components */
+.sketch-border {
+  border: 2px solid #111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: white;
+}
+
+.sketch-border-thick {
+  border: 3px solid #111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: white;
+}
+
+.sketch-shadow {
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.9);
+}
+
+.sketch-shadow-sm {
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.9);
+}
+
+.sketch-button {
+  border: 2px solid #111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: white;
+  box-shadow: 3px 3px 0px rgba(0,0,0,0.9);
+  transition: all 0.1s ease;
+  cursor: pointer;
+  font-family: var(--font-caveat);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sketch-button:hover {
+  transform: rotate(0.5deg) scale(1.02);
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.9);
+}
+
+.sketch-button:active {
+  transform: translateY(2px) rotate(-0.5deg);
+  box-shadow: 1px 1px 0px rgba(0,0,0,0.9);
+}
+
+/* Solid variants for important buttons */
+.sketch-button-solid {
+  background: #111;
+  color: #fff;
+}
+
+.sketch-button-solid:hover {
+  background: #222;
+}
+
+.sketch-card {
+  border: 2px solid #111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: white;
+  padding: 1.5rem;
+}
+
+.sketch-card-hover {
+  transition: all 0.2s ease;
+}
+
+.sketch-card-hover:hover {
+  transform: rotate(-0.5deg) scale(1.01);
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.9);
+}
+
+.sketch-input {
+  border: 2px solid #111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: white;
+  outline: none;
+  font-family: var(--font-patrick-hand);
+}
+
+.sketch-input:focus {
+  border-width: 3px;
+  transform: rotate(0.2deg);
+}
+
+.sketch-badge {
+  border: 2px solid #111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: transparent;
+}
+
+/* Handwritten Typography overrides */
+.font-handwriting {
+  font-family: var(--font-caveat);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-caveat);
+}
+
+/* Sketchy underline */
+.sketch-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.sketch-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  bottom: -2px;
+  left: 0;
+  background: #111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transform: rotate(-1deg);
+}
+
+/* Dark Mode Invert */
+.dark-mode-invert {
+  filter: invert(1) hue-rotate(180deg);
+  background-color: #fff;
+}
+
+.dark-mode-invert img,
+.dark-mode-invert video {
+  filter: invert(1) hue-rotate(180deg);
 }

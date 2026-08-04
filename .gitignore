@@ -12,6 +12,10 @@ ENV/
 env.bak/
 venv.bak/
 
+# Generated audio files
+*.mp3
+output_tts.*
+
 # Node
 node_modules/
 dist/
@@ -31,3 +35,6 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
+
+# Temporary files
+temp_*

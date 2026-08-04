@@ -18,9 +18,6 @@ try:
     from backend.utils.deepgram_client import transcribe_audio, text_to_speech
     from backend.utils.gemini_client import identify_roles, generate_report
     from backend.utils.audio_processor import normalize_utterances
-    from backend.utils.deepgram_client import transcribe_audio, text_to_speech
-    from backend.utils.gemini_client import identify_roles, generate_report
-    from backend.utils.audio_processor import normalize_utterances
 except ImportError:
     from utils.deepgram_client import transcribe_audio, text_to_speech
     from utils.gemini_client import identify_roles, generate_report
@@ -37,10 +34,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+async def root():
+    return {
+        "status": "ok",
+        "service": "Salesai Backend",
+        "message": "Backend is running. Use /api/health for health check.",
+        "endpoints": ["/api/health", "/api/analyze", "/api/tts", "/api/email-report"]
+    }
+
 @app.get("/api/health")
 async def health_check():
     return {"status": "ok", "service": "Salesai Backend"}
-
 
 
 class EmailRequest(BaseModel):

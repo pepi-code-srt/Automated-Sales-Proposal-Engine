@@ -12,28 +12,9 @@ def configure_gemini():
 
 def get_model():
     configure_gemini()
-    try:
-        # Dynamic model selection
-        models = [m for m in genai.list_models() if 'generateContent' in m.supported_generation_methods]
-        model_name = 'gemini-1.5-flash' # Default
-        
-        # Preferences
-        for m in models:
-            if 'gemini-1.5-flash' in m.name:
-                model_name = m.name
-                break
-        else:
-            # Fallback to any gemini
-            for m in models:
-                if 'gemini' in m.name:
-                    model_name = m.name
-                    break
-        
-        print(f"Using Gemini Model: {model_name}")
-        return genai.GenerativeModel(model_name)
-    except Exception as e:
-        print(f"Error selecting model: {e}")
-        return genai.GenerativeModel('gemini-1.5-flash')
+    model_name = 'gemini-3.1-flash-lite'
+    print(f"Using Gemini Model: {model_name}")
+    return genai.GenerativeModel(model_name)
 
 def group_by_speaker(transcript_segments):
     """

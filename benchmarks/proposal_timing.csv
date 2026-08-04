@@ -1,7 +1,0 @@
-proposal_id,manual_time_minutes,automated_time_seconds,reduction_percent,date,complexity
-prop_001,45,92,99.7,2024-11-15,high
-prop_002,43,88,99.6,2024-11-15,medium
-prop_003,46,94,99.6,2024-11-16,high
-prop_004,44,90,99.7,2024-11-16,medium
-prop_005,45,89,99.7,2024-11-17,medium
-AVERAGE,45.2,90.8,99.7,,
