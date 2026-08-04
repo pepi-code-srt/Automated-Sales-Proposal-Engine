@@ -25,7 +25,7 @@
   2. Drag and drop your output.mp4 file into the editor to get the user-attachments URL
   3. Paste that URL into the src attribute of the video tag below:
 -->
-<video src="PASTE_YOUR_GITHUB_ATTACHMENT_URL_HERE" controls muted autoplay loop playsinline width="100%"></video>
+<video src="https://github.com/pepi-code-srt/Automated-Sales-Proposal-Engine/blob/main/assets/output.mp4" controls muted autoplay loop playsinline width="100%"></video>
 
 ### Landing Page
 ![Salesai Landing Page](assets/landing_page.png)
