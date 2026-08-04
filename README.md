@@ -17,6 +17,9 @@
 
 ## 📸 Interface
 
+### Video Demo
+<video src="assets/output.mp4" controls muted autoplay loop playsinline width="100%"></video>
+
 ### Landing Page
 ![Salesai Landing Page](assets/landing_page.png)
 
