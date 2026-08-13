@@ -128,6 +128,20 @@ sequenceDiagram
 
 ---
 
+## 🧩 Pipeline & Architecture Notes
+
+### Separation of Concerns (STT vs. LLM)
+The pipeline explicitly separates transcription from semantic analysis to isolate failure domains:
+- **Deepgram** is used exclusively for fast, accurate Speech-to-Text and speaker diarization.
+- **Gemini** is used exclusively for role identification and strategic report generation.
+
+By keeping these concerns separate, the system is more resilient. If the LLM provider experiences an outage, the system can still successfully generate and return the raw diarized transcript.
+
+### Normalization and Role Identification
+Raw diarization from STT providers typically labels speakers as "Speaker 0" and "Speaker 1". The pipeline introduces an `audio_processor.py` normalizer and an intermediate LLM call specifically to identify which speaker is the "Sales Rep" and which is the "Client" based on the first few conversational turns. This step ensures the final executive summary and proposal are properly contextualized.
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology | Purpose |
